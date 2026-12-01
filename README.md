@@ -30,6 +30,20 @@ secret record. See [the current distribution guide](docs/npm-distribution.md).
 
 `fetchData` supports deliberate HTTP/HTTPS access, including private/loopback destinations. Run it only with the network authority appropriate to the project; the plugin is not an egress filter. Responses are limited to 2 MB with a 15-second I/O deadline; HTTP errors fail. PDF input is limited to 10 MB, output to 2 MB and 100 pages. `convertCurrency` uses frozen demonstration rates, not live financial data.
 
+## Try it in a project
+
+Enable the plugin, then run this example in an OrgSDK action.
+
+```typescript
+// Put these three delivery times in order, from shortest to longest.
+return await data.processData({
+  data: [3, 1, 2],
+  processor: "sort",
+});
+```
+
+The result is `[1, 2, 3]`.
+
 ## Historical author-source and hosted-catalogue reference
 
 The material below preserves the original extraction and legacy authoring

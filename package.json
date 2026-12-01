@@ -1,6 +1,6 @@
 {
 	"name": "@orgsdk/plugin-data",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"description": "Data utilities: HTTP fetching, array processing, transformation, currency conversion, and PDF extraction",
 	"type": "module",
 	"private": true,

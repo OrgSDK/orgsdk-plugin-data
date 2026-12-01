@@ -59,18 +59,11 @@ that `fetchData` makes outbound HTTP — the target URL is your responsibility.
 ## Using it in a workflow
 
 ```typescript
-// Fetch, dedupe, and group
-const raw = await fetchData("https://api.example.com/orders");
-const deduped = uniqueBy(raw, "orderId");
-const byRegion = groupBy(deduped, "region");
-
-// Convert a single amount
-const aud = await convertCurrency(100, "USD", "AUD");
-console.log(aud.convertedAmount, aud.rate);
-
-// Extract text from a Gmail PDF attachment (compose with gmail + llm)
-// const att = await getMessageAttachment({ ... });
-// const pdf = await parsePdf(att.dataBase64);
+// Put these three delivery times in order, from shortest to longest.
+return await data.processData({
+  data: [3, 1, 2],
+  processor: "sort",
+});
 ```
 
 ## Notes

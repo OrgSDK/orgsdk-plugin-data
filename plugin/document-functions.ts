@@ -108,14 +108,21 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Extract text from a Gmail PDF attachment",
-					code: `const msgs = await gmail.getMessages("has:attachment", 5);
-const msg = msgs[0];
-const pdfRef = msg.attachments?.find(a => a.filename.endsWith(".pdf"));
-if (pdfRef) {
-  const attachment = await gmail.getMessageAttachment(msg.id, pdfRef.attachmentId);
-  const pdf = await data.parsePdf(attachment.dataBase64);
-  pdf.text;
-}`,
+					code: `// Find one message with a PDF in the connected Gmail inbox.
+const [message] = await gmail.getMessages({ query: "filename:pdf", maxResults: 1 });
+const file = message?.attachments?.find((item) => item.mimeType === "application/pdf");
+if (!message || !file) {
+  return "No PDF attachment found.";
+}
+
+// Read that attachment, then return its text.
+const attachment = await gmail.getMessageAttachment({
+  messageId: message.id,
+  attachmentId: file.attachmentId,
+});
+
+const pdf = await data.parsePdf({ base64Data: attachment.dataBase64 });
+return pdf.text;`,
 					description:
 						"Full chain: find email with attachment, download it, extract text",
 				},
